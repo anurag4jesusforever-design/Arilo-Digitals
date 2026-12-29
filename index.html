@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- START SEO OPTIMIZATION -->
+    <title>Arilo Digitals | Custom, Affordable Website Design & Development Starting at ₹5000</title>
+    <meta name="description" content="Looking for the best website builder in India? Arilo Digitals offers custom, unique website development starting at ₹5000—50% less than competitors. Get a high-performance site today.">
+    <!-- END SEO OPTIMIZATION -->
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000; /* Pure Black for Max Contrast */
+            color: #e5e7eb; /* Light Gray text */
+            overflow-x: hidden; /* Prevent horizontal scroll from animations */
+            position: relative; /* Base for fixed canvas background */
+        }
+        
+        /* --- FUTURISTIC CANVAS BACKGROUND (ENHANCED) --- */
+        #background-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2; /* Below body and content */
+            opacity: 0.25; /* INCREASED for better visibility */
+        }
+        
+        /* --- Preloader Style (Smooth Load Interface) --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000; /* Solid Black for dramatic fade */
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+            transition: opacity 1s ease-in-out;
+        }
+        .preloader-text {
+            font-size: 2.5rem;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff, 0 0 20px rgba(0, 255, 255, 0.5);
+            animation: pulse 1.5s infinite alternate;
+        }
+        @keyframes pulse {
+            from { opacity: 0.5; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1.02); }
+        }
+
+        /* Custom Classes for Premium Feel */
+        .neon-text {
+            color: #00ffff; /* Electric Blue Accent */
+            text-shadow: 0 0 5px #00ffff, 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+        .bg-neon-accent {
+            background-color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.7);
+        }
+        
+        /* NEW: Navigation Link Hover Effect */
+        .nav-link-hover {
+            transition: all 0.3s ease;
+        }
+        .nav-link-hover:hover {
+            color: #00ffff !important; /* Force neon color on hover */
+            text-shadow: 0 0 8px #00ffff, 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+
+
+        /* --- Custom Cursor Style --- */
+        #custom-cursor {
+            position: fixed;
+            width: 32px;
+            height: 32px;
+            border: 2px solid #00ffff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: exclusion;
+        }
+        .hovered-element {
+            width: 60px !important;
+            height: 60px !important;
+            background-color: rgba(0, 255, 255, 0.2) !important;
+        }
+
+        /* --- Scroll Animation Styles (UPDATED: Sharper, Digital Easing) */
+        .scroll-reveal {
+            opacity: 0;
+            /* Cleaner, vertical slide up */
+            transform: translateY(40px);
+            /* Sharper, digital feel: easeOutExpo cubic-bezier */
+            transition: all 1.2s cubic-bezier(0.23, 1, 0.32, 1); 
+            will-change: transform, opacity; /* Performance boost */
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Hero Text Decode Effect (UPDATED: Simulating data resolving) --- */
+        .glitch-text span {
+            display: inline-block;
+            opacity: 0;
+            /* Initial transform for a subtle start */
+            transform: translateY(10px); 
+            animation: text-decode 0.8s forwards; 
+        }
+        
+        /* Fix: Ensure non-neon text resolves to white */
+        .glitch-text span {
+            color: #e5e7eb;
+        }
+        /* Fix: Ensure neon-text resolves to neon-cyan */
+        .glitch-text .neon-text span {
+            color: #00ffff;
+        }
+
+        @keyframes text-decode {
+            0% { 
+                opacity: 0.1; 
+                transform: translateY(10px); 
+                filter: blur(8px) hue-rotate(90deg); /* Start as blurry, highly distorted data */
+                color: #ff00ff; /* Start color is magenta */
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0) hue-rotate(0deg); /* End as sharp, resolved data */
+            }
+        }
+
+        /* --- Project Card 3D Tilt Style --- */
+        .tilt-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s; 
+            will-change: transform;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(145deg, #0f172a, #030712); 
+        }
+        .tilt-card:hover {
+             box-shadow: 0 20px 40px rgba(0, 255, 255, 0.2);
+        }
+        
+        /* Active Tab Button Style */
+        .tab-active {
+            color: #000 !important;
+            background-color: #00ffff !important;
+            border-color: #00ffff !important;
+            font-weight: 700;
+        }
+
+        /* === 2025 AI-ERA BUTTON ANIMATION (ENHANCED) === */
+        @keyframes glow-pulse {
+            0% { box-shadow: 0 0 5px #00ffff, 0 0 10px rgba(0, 255, 255, 0.5); }
+            50% { box-shadow: 0 0 20px #00ffff, 0 0 40px rgba(0, 255, 255, 0.8), 0 0 60px rgba(0, 255, 255, 0.4); }
+            100% { box-shadow: 0 0 5px #00ffff, 0 0 10px rgba(0, 255, 255, 0.5); }
+        }
+        
+        /* Primary Action Button: CONTACT NOW (Cyan Fill on Hover) */
+        .creative-neon-button {
+            color: #00ffff; 
+            border-color: #00ffff;
+            background-color: rgba(0, 255, 255, 0.05); 
+            transition: all 0.3s ease-in-out;
+            border: 2px solid #00ffff;
+            box-shadow: 0 0 5px rgba(0, 255, 255, 0.5); 
+            will-change: transform, box-shadow;
+        }
+        .creative-neon-button:hover {
+            color: #000000; 
+            text-shadow: none; 
+            background-color: #00ffff; 
+            animation: glow-pulse 1.5s infinite; 
+            transform: scale(1.02); 
+        }
+
+        /* Secondary Action Button: VIEW LIVE SITE (White Fill on Hover) */
+        .creative-neon-button-alt {
+            color: #e5e7eb; /* Light gray text */
+            border-color: #94a3b8; /* Slate gray border */
+            background-color: transparent;
+            box-shadow: 0 0 5px rgba(148, 163, 184, 0.3);
+        }
+        .creative-neon-button-alt:hover {
+            color: #000000; 
+            text-shadow: none;
+            background-color: #e5e7eb; 
+            animation: none; /* Disable pulsing glow on secondary button */
+            transform: scale(1.02);
+            box-shadow: 0 0 15px rgba(229, 231, 235, 0.7);
+        }
+        
+        /* Holographic Header Effect */
+        #main-header {
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 255, 255, 0.1);
+        }
+        
+        /* --- Glassmorphism / Aero Panel Effect --- */
+        .glass-panel {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background-color: rgba(15, 23, 42, 0.4); /* slate-900 with high transparency */
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- Text Scanner Effect (Flicker) for Headings --- */
+        @keyframes text-scanner {
+            0% { text-shadow: 0 0 1px #00ffff, 0 0 2px rgba(255, 0, 255, 0.5); }
+            50% { text-shadow: 0 0 3px #00ffff, 0 0 8px rgba(0, 255, 255, 0.8), 2px 0 0 rgba(255, 0, 255, 0.7); }
+            100% { text-shadow: 0 0 1px #00ffff, 0 0 2px rgba(255, 0, 255, 0.5); }
+        }
+        .text-scanner {
+            animation: text-scanner 4s infinite alternate;
+            will-change: text-shadow;
+        }
+
+        /* === DYNAMIC GRADIENT TEXT FILL === */
+        @keyframes text-background-pan {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .dynamic-text-fill {
+            display: inline-block; /* Essential for clipping */
+            font-weight: 800;
+            /* Pulsating gradient background (Cyan, Blue, Magenta) */
+            background: linear-gradient(90deg, #00ffff, #007bff, #ff00ff, #00ffff, #007bff);
+            background-size: 400% auto; /* Wide gradient for slow, smooth panning */
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent; /* Makes the text transparent so the gradient shines through */
+            animation: text-background-pan 12s linear infinite; /* Slow, mesmerizing speed */
+            /* Add a minimal text shadow to ensure the word still flickers and is visible */
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.5); 
+        }
+
+        /* Preview Overlay Style (UNUSED, but kept) */
+        .preview-overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+        
+        /* Iframe styling for the live preview */
+        #design-preview iframe {
+            /* Subtle futuristic visual effect */
+            filter: grayscale(10%); 
+            transform: scale(1.01);
+            transition: transform 0.3s ease;
+        }
+
+        /* --- CONTACT LINKS FIX (NEW CUSTOM STYLES) --- */
+        /* Base styles for the Email Link (White text, Cyan border/shadow) */
+        #email-link {
+            border: 2px solid #00ffff;
+            color: #e5e7eb; /* Light gray text for visibility */
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.5); /* Subtle glow */
+            background-color: rgba(0, 255, 255, 0.05); /* Very subtle base fill */
+        }
+        /* Hover styles for the Email Link (Black text, Solid Cyan fill) */
+        #email-link:hover {
+            color: #000000; /* Force black text */
+            background-color: #00ffff; /* Force solid neon cyan background */
+            border-color: #00ffff;
+            text-shadow: none; /* Remove shadow for solid contrast */
+        }
+        
+        /* Base styles for the WhatsApp Link (Green text, Green border/shadow) */
+        #whatsapp-link {
+            border: 2px solid #25D366;
+            color: #25D366; 
+            text-shadow: 0 0 5px rgba(37, 211, 102, 0.5);
+            background-color: rgba(37, 211, 102, 0.05);
+        }
+        /* Hover styles for the WhatsApp Link (Black text, Solid Green fill) */
+        #whatsapp-link:hover {
+            color: #000000; /* Force black text */
+            background-color: #25D366; /* Force solid green background */
+            border-color: #25D366;
+            text-shadow: none;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Preloader Screen -->
+    <div id="preloader">
+        <div class="preloader-text font-extrabold uppercase tracking-widest">
+            _INITIALIZING_
+        </div>
+    </div>
+
+    <!-- NEW: Dynamic Background Canvas (Z-index -2) -->
+    <canvas id="background-canvas"></canvas>
+
+    <!-- Custom Animated Cursor -->
+    <div id="custom-cursor" class="hidden md:block"></div>
+
+    <!-- Header / Navigation (Reduced Padding) -->
+    <header id="main-header" class="p-4 md:p-8 sticky top-0 bg-black/90 backdrop-blur-md z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo / Brand Title -->
+            <a href="#" class="text-3xl font-extrabold tracking-widest text-white hover:text-neon-accent transition duration-300" data-hover-cursor>
+                <span class="neon-text">ARILO</span> DIGITALS
+            </a>
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex space-x-8 items-center text-lg font-medium">
+                <!-- UPDATED CLASS: Added nav-link-hover for fixed hover effect -->
+                <a href="#showcase" class="nav-link-hover transition duration-300" data-hover-cursor>Showcase</a>
+                <a href="#marketing" class="nav-link-hover transition duration-300" data-hover-cursor>Pricing</a>
+                <a href="#process" class="nav-link-hover transition duration-300" data-hover-cursor>Protocol</a>
+                <!-- 1. HEADER CTA - UPDATED with Auto Message -->
+                <a href="https://wa.me/919515740405?text=Hello%20Arilo%20Digitals%2C%20I%20saw%20your%20website%20and%20I%27m%20interested%20in%20starting%20a%20project!%20My%20name%20is%20%5BClient%20Name%5D%2C%20and%20I%27m%20looking%20for%20a%20%5BProject%20Type%5D.%20Can%20we%20discuss%20a%20quick%20quote%3F" target="_blank" class="px-4 py-2 text-sm font-bold uppercase tracking-wider rounded-lg transition-all duration-300 creative-neon-button" data-hover-cursor>
+                    START YOUR PROJECT NOW
+                </a>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-2xl text-white focus:outline-none" data-hover-cursor>
+                <svg class="w-8 h-8 neon-text" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/95 z-50 transform -translate-y-full transition-transform duration-500 ease-in-out md:hidden">
+        <div class="flex justify-end p-6">
+            <button id="mobile-menu-close" class="text-3xl text-white focus:outline-none" data-hover-cursor>
+                 <svg class="w-8 h-8 neon-text" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <nav class="flex flex-col items-center justify-center space-y-8 h-4/5 text-2xl font-bold">
+            <!-- UPDATED CLASS: Added nav-link-hover for fixed hover effect -->
+            <a href="#showcase" class="text-white nav-link-hover transition duration-300 mobile-menu-link" data-hover-cursor>Showcase</a>
+            <a href="#marketing" class="text-white nav-link-hover transition duration-300 mobile-menu-link" data-hover-cursor>Pricing</a>
+            <a href="#process" class="text-white nav-link-hover transition duration-300 mobile-menu-link" data-hover-cursor>Protocol</a>
+            <a href="#contact" class="text-white nav-link-hover transition duration-300 mobile-menu-link" data-hover-cursor>Contact</a>
+            <!-- 2. MOBILE MENU CTA - UPDATED with Auto Message -->
+            <a href="https://wa.me/919515740405?text=Hello%20Arilo%20Digitals%2C%20I%20saw%20your%20website%20and%20I%27m%20interested%20in%20starting%20a%20project!%20My%20name%20is%20%5BClient%20Name%5D%2C%20and%20I%27m%20looking%20for%20a%20%5BProject%20Type%5D.%20Can%20we%20discuss%20a%20quick%20quote%3F" target="_blank" class="mt-10 px-8 py-3 text-lg font-bold uppercase tracking-wider rounded-lg transition-all duration-300 mobile-menu-link creative-neon-button" data-hover-cursor>
+                START PROJECT NOW
+            </a>
+        </nav>
+    </div>
+
+    <!-- 1. Hero Section: Dynamic, Mouse-Controlled Parallax -->
+    <section id="hero-section" class="max-w-7xl mx-auto px-6 text-center relative z-10 overflow-hidden flex flex-col justify-center items-center min-h-screen">
+        <!-- ADJUSTED: Vertical padding reduced on mobile -->
+        <div class="space-y-6 py-24 md:py-40"> 
+            <!-- Wrapper for Parallax Effect -->
+            <div id="hero-parallax-wrapper">
+                <h1 id="hero-title" class="glitch-text text-5xl md:text-8xl font-black uppercase leading-tight md:leading-snug text-white" data-parallax-strength="0.05">
+                    <!-- Text content is now blank, injected by smarter JS for structured animation -->
+                </h1>
+            </div>
+            <p class="text-xl md:text-2xl max-w-4xl mx-auto text-gray-400 opacity-0 animate-fadeIn" style="animation-delay: 1.5s;">
+                Advanced logic meets visionary design. Simplified.
+            </p>
+        </div>
+    </section>
+
+    <!-- 2. Industry Showcase Section: Dynamic Tabbed Content -->
+    <section id="showcase" class="max-w-7xl mx-auto px-6 py-20 md:py-32">
+        <!-- Text Scanner Class Added -->
+        <h2 class="text-5xl md:text-6xl font-extrabold text-center mb-16 text-white scroll-reveal text-scanner">
+            Industry <span class="dynamic-text-fill">Showroom</span>
+        </h2>
+
+        <!-- Industry Selection Buttons - UPDATED FOR MORE OPTIONS -->
+        <div class="flex flex-wrap justify-center space-x-2 md:space-x-4 mb-12 scroll-reveal" data-scroll-delay="0.1">
+            <!-- MOVED TO FIRST: Marketing / Agency -->
+            <button class="industry-tab px-4 py-3 mb-2 md:mb-0 text-white border border-gray-700 rounded-lg hover:bg-neon-accent hover:text-gray-900 transition duration-300 tab-active" data-industry="marketing" data-hover-cursor>
+                Marketing / Agency
+            </button>
+            <!-- MOVED TO SECOND: Restaurant / Cafe (removed tab-active) -->
+            <button class="industry-tab px-4 py-3 mb-2 md:mb-0 text-white border border-gray-700 rounded-lg hover:bg-neon-accent hover:text-gray-900 transition duration-300" data-industry="restaurant" data-hover-cursor>
+                Restaurant / Cafe
+            </button>
+            <button class="industry-tab px-4 py-3 mb-2 md:mb-0 text-white border border-gray-700 rounded-lg hover:bg-neon-accent hover:text-gray-900 transition duration-300" data-industry="realestate" data-hover-cursor>
+                Real Estate / Property
+            </button>
+            <button class="industry-tab px-4 py-3 mb-2 md:mb-0 text-white border border-gray-700 rounded-lg hover:bg-neon-accent hover:text-gray-900 transition duration-300" data-industry="portfolio" data-hover-cursor>
+                Personal Portfolio
+            </button>
+            <button class="industry-tab px-4 py-3 mb-2 md:mb-0 text-white border border-gray-700 rounded-lg hover:bg-neon-accent hover:text-gray-900 transition duration-300" data-industry="entrepreneur" data-hover-cursor>
+                Entrepreneur / Startup
+            </button>
+            <button class="industry-tab px-4 py-3 mb-2 md:mb-0 text-white border border-gray-700 rounded-lg hover:bg-neon-accent hover:text-gray-900 transition duration-300" data-industry="custom" data-hover-cursor>
+                Custom / Unique
+            </button>
+        </div>
+
+        <!-- Dynamic Content Display Area (Glassmorphism Added) -->
+        <div id="showroom-content" class="glass-panel p-8 md:p-12 rounded-2xl shadow-2xl scroll-reveal" data-scroll-delay="0.3">
+            <!-- Content will be injected here by JavaScript -->
+            <div class="md:flex md:space-x-12">
+                <!-- Mock Design Preview (Left) -->
+                <div class="md:w-3/5 mb-8 md:mb-0">
+                    <h3 class="text-xl font-bold uppercase tracking-widest text-neon-accent mb-4">Live Project Preview</h3>
+                    <!-- Preview Container for the Iframe -->
+                    <div id="design-preview" class="w-full h-64 md:h-96 rounded-lg border-4 border-white shadow-xl flex justify-center items-center text-center text-gray-400 p-4 relative overflow-hidden" style="background-color: #0d0d0d; border-color: #00ffff;">
+                        <!-- Content (Iframe) is injected here -->
+                        <span class="text-lg font-semibold">Live Preview is loading...</span>
+                    </div>
+                </div>
+
+                <!-- Features & CTA (Right) -->
+                <div class="md:w-2/5 mt-8 md:mt-0"> <!-- ADDED mt-8 for mobile stacking clarity -->
+                    <h3 id="industry-title" class="text-4xl font-extrabold text-white mb-4">Fine Dining & Delivery Platform</h3>
+                    <p id="industry-description" class="text-gray-400 mb-6">
+                        High-impact design focused on visual menu presentation and seamless online ordering.
+                    </p>
+                    <h4 class="text-lg font-bold neon-text mb-2">Key Features:</h4>
+                    <ul id="industry-features" class="text-gray-400 space-y-2 list-disc list-inside mb-8 text-sm">
+                        <li>**Online Reservation** Integration.</li>
+                        <li>Visual Menu & Gallery Slideshows.</li>
+                        <li>Optimized Mobile Order Flow.</li>
+                        <li>High-Speed Page Loading.</li>
+                    </ul>
+                    
+                    <!-- NEW: Dedicated VIEW LIVE SITE Button (Secondary CTA) -->
+                    <!-- Removed mb-4 here, will add spacing via mb-3 to primary CTA below for tighter stack -->
+                    <a id="view-live-site-btn" target="_blank" class="w-full inline-block text-center px-8 py-3 mb-3 text-lg font-bold uppercase tracking-wider rounded-lg transition-all duration-300 creative-neon-button-alt" data-hover-cursor>
+                        VIEW LIVE SITE
+                    </a>
+
+                    <!-- 3. SHOWCASE CTA - UPDATED with Auto Message -->
+                    <a href="https://wa.me/919515740405?text=Hello%20Arilo%20Digitals%2C%20I%20saw%20your%20website%20and%20I%27m%20interested%20in%20starting%20a%20project!%20My%20name%20is%20%5BClient%20Name%5D%2C%20and%20I%27m%20looking%20for%20a%20%5BProject%20Type%5D.%20Can%20we%20discuss%20a%20quick%20quote%3F" target="_blank" class="w-full inline-block text-center px-8 py-3 text-lg font-bold uppercase tracking-wider rounded-lg transition-all duration-300 creative-neon-button" data-hover-cursor>
+                        CONTACT NOW - Build This!
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2.5. Value Proposition / Marketing Section -->
+    <section id="marketing" class="max-w-7xl mx-auto px-6 py-20 md:py-32">
+        <!-- Marketing Container (Glassmorphism Added) -->
+        <div class="grid md:grid-cols-2 gap-12 items-center glass-panel p-8 md:p-12 rounded-3xl shadow-2xl">
+            <!-- Left Column: Value Proposition & Quote -->
+            <div class="text-left">
+                <!-- Text Scanner Class Added -->
+                <h2 class="text-5xl md:text-6xl font-extrabold mb-8 text-white scroll-reveal text-scanner">
+                    Affordable Website <span class="dynamic-text-fill">Pricing</span>
+                </h2>
+                <p class="text-xl text-gray-400 mb-6 scroll-reveal" data-scroll-delay="0.1">
+                    In a crowded digital world, creators need more than just a website; they need an engineered advantage. We eliminate the industry standard of inflated costs without compromising on cutting-edge design or robust architecture.
+                </p>
+
+                <blockquote class="border-l-4 border-neon-accent pl-6 py-3 my-8 italic text-gray-300 scroll-reveal" data-scroll-delay="0.3">
+                    "Thousands of creators exist. Only a few break through. We provide the essential, custom-built infrastructure at a price point that makes scaling immediately viable. You won't find this level of quality and affordability elsewhere."
+                </blockquote>
+
+                <div class="p-6 bg-neon-accent rounded-lg shadow-xl text-gray-900 font-extrabold text-center scroll-reveal" data-scroll-delay="0.5">
+                    <p class="text-2xl md:text-3xl uppercase tracking-wider">
+                        <span class="block">Websites Starting Only From</span>
+                        <strong class="text-5xl md:text-6xl my-2 block">₹5000</strong>
+                        <span class="block text-lg font-semibold">(50% Less Than Competitors)</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column: Unique Offering Highlights -->
+            <div class="space-y-6 md:pl-10 mt-8 md:mt-0"> <!-- ADDED mt-8 for mobile stacking clarity -->
+                <h3 class="text-3xl font-bold neon-text uppercase tracking-wider mb-6 scroll-reveal" data-scroll-delay="0.7">
+                    Why Our Protocol?
+                </h3>
+                <ul class="space-y-6 text-lg text-gray-300">
+                    <li class="p-4 rounded-lg bg-gray-900 border border-gray-800 flex items-start space-x-4 scroll-reveal" data-scroll-delay="0.8">
+                        <span class="text-2xl neon-text flex-shrink-0">✓</span>
+                        <div>
+                            <strong class="text-white block">Unmatched Affordability:</strong> We are proud to offer prices **50% lower** than industry averages, without ever sacrificing quality or performance.
+                        </div>
+                    </li>
+                    <li class="p-4 rounded-lg bg-gray-900 border border-gray-800 flex items-start space-x-4 scroll-reveal" data-scroll-delay="0.9">
+                        <span class="text-2xl neon-text flex-shrink-0">✓</span>
+                        <div>
+                            <strong class="text-white block">Unique, Non-Template Builds:</strong> Your project is custom-engineered from the ground up, guaranteeing a unique solution that competitors simply cannot replicate at this price.
+                        </div>
+                    </li>
+                    <li class="p-4 rounded-lg bg-gray-900 border border-gray-800 flex items-start space-x-4 scroll-reveal" data-scroll-delay="1.0">
+                        <span class="text-2xl neon-text flex-shrink-0">✓</span>
+                        <div>
+                            <strong class="text-white block">Engineering-First Approach:</strong> Focus on speed, SEO, and robust scaling from day one. Your website isn't just pretty; it's a high-performance machine.
+                        </div>
+                    </li>
+                </ul>
+                <!-- 4. PRICING CTA - UPDATED with Auto Message -->
+                <a href="https://wa.me/919515740405?text=Hello%20Arilo%20Digitals%2C%20I%20saw%20your%20website%20and%20I%27m%20interested%20in%20starting%20a%20project!%20My%20name%20is%20%5BClient%20Name%5D%2C%20and%20I%27m%20looking%20for%20a%20%5BProject%20Type%5D.%20Can%20we%20discuss%20a%20quick%20quote%3F" target="_blank" class="inline-block mt-6 px-8 py-3 text-lg font-bold uppercase tracking-wider rounded-lg transition-all duration-300 creative-neon-button transform hover:scale-105" data-hover-cursor>
+                    Claim Your 50% Off Offer
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Process Section: AI-Inspired Workflow -->
+    <section id="process" class="max-w-7xl mx-auto px-6 py-20 md:py-32">
+        <!-- Text Scanner Class Added -->
+        <h2 class="text-5xl md:text-6xl font-extrabold mb-10 text-white scroll-reveal text-scanner">
+            The <span class="dynamic-text-fill">Protocol</span>
+        </h2>
+        <p class="text-xl md:text-2xl max-w-3xl mx-auto text-gray-400 mb-20 scroll-reveal" data-scroll-delay="0.1">
+            Engineered efficiency for groundbreaking results.
+        </p>
+
+        <div class="relative grid md:grid-cols-3 gap-12 text-left">
+            <!-- Line connecting steps (for visual flow) -->
+            <div class="absolute inset-y-0 left-1/2 transform -translate-x-1/2 w-1 bg-gray-700 hidden md:block" style="height: 90%;"></div>
+            
+            <!-- Step 1: Architect -->
+            <div class="p-6 bg-gray-900 rounded-lg shadow-xl tilt-card scroll-reveal" data-scroll-delay="0.2" data-tilt-max="10">
+                <div class="text-3xl font-bold neon-text mb-4">01. Architect</div>
+                <h3 class="text-2xl font-semibold text-white mb-3">System Mapping</h3>
+                <ul class="text-gray-400 space-y-1 list-disc list-inside">
+                    <li>Goal & Constraint Analysis.</li>
+                    <li>High-Level Architecture Design.</li>
+                    <li>Performance Blueprint.</li>
+                </ul>
+            </div>
+
+            <!-- Step 2: Engineer -->
+            <div class="p-6 bg-gray-900 rounded-lg shadow-xl tilt-card scroll-reveal" data-scroll-delay="0.4" data-tilt-max="10">
+                <div class="text-3xl font-bold neon-text mb-4">02. Engineer</div>
+                <h3 class="text-2xl font-semibold text-white mb-3">Code Calibration</h3>
+                <ul class="text-gray-400 space-y-1 list-disc list-inside">
+                    <li>Precision Component Coding.</li>
+                    <li>Cross-Browser Optimization.</li>
+                    <li>Security and Efficiency Focus.</li>
+                </ul>
+            </div>
+
+            <!-- Step 3: Launch -->
+            <div class="p-6 bg-gray-900 rounded-lg shadow-xl tilt-card scroll-reveal" data-scroll-delay="0.6" data-tilt-max="10">
+                <div class="text-3xl font-bold neon-text mb-4">03. Launch</div>
+                <h3 class="text-2xl font-semibold text-white mb-3">Final Deployment</h3>
+                <ul class="text-gray-400 space-y-1 list-disc list-inside">
+                    <li>Rigorous Pre-Launch Testing.</li>
+                    <li>Performance Tuning (Final Pass).</li>
+                    <li>Seamless Go-Live & Handover.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Contact Section -->
+    <section id="contact" class="max-w-4xl mx-auto px-6 py-20 md:py-32 text-center">
+        <!-- Text Scanner Class Added -->
+        <h2 class="text-5xl md:text-6xl font-extrabold mb-10 text-white scroll-reveal text-scanner">
+            Initiate <span class="dynamic-text-fill">Transmission</span>
+        </h2>
+        <p class="text-xl max-w-2xl mx-auto text-gray-400 mb-10 scroll-reveal" data-scroll-delay="0.1">
+            Ready to engineer your next digital breakthrough? Use the form or connect instantly.
+        </p>
+
+        <!-- NEW: Direct Contact Links -->
+        <!-- Adjusted spacing: space-y-4 is sufficient for mobile -->
+        <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-8 mb-10 scroll-reveal" data-scroll-delay="0.2">
+            <!-- 5. DIRECT CONTACT LINK - UPDATED with Auto Message -->
+            <a href="https://wa.me/919515740405?text=Hello%20Arilo%20Digitals%2C%20I%20saw%20your%20website%20and%20I%27m%20interested%20in%20starting%20a%20project!%20My%20name%20is%20%5BClient%20Name%5D%2C%20and%20I%27m%20looking%20for%20a%20%5BProject%20Type%5D.%20Can%20we%20discuss%20a%20quick%20quote%3F" id="whatsapp-link" target="_blank" class="px-6 py-3 rounded-lg transition duration-300 font-bold flex items-center justify-center space-x-2" data-hover-cursor>
+                <!-- SVG for WhatsApp Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.477 2 2 6.477 2 12c0 3.189 1.583 6.014 4.024 7.712l-.938 2.812 3.033-.969C10.602 21.684 11.298 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/><path d="M8.7 7.7c.22-.5.5-.8.8-.9c.3-.1.6-.2.9-.2.3 0 .6.1.9.2.3.1.5.3.7.5.2.2.4.5.5.8.1.3.1.6.1.9 0 .3-.1.6-.2.9-.1.3-.3.5-.5.7-.2.2-.5.4-.7.5-.2.1-.5.2-.8.2-.3 0-.6-.1-.9-.2-.3-.1-.5-.3-.7-.5-.2-.2-.4-.5-.5-.8-.1-.3-.1-.6-.1-.9 0-.3.1-.6.2-.9z" fill="#25D366" stroke="none"/></svg>
+                <span>WhatsApp: +91 9515740405</span>
+            </a>
+            <!-- Email Link (Added ID and new CSS class for fixed styling) -->
+            <a href="mailto:anuragwebbuilders@gmail.com" id="email-link" class="px-6 py-3 rounded-lg transition duration-300 font-bold flex items-center justify-center space-x-2" data-hover-cursor>
+                <!-- SVG for Email Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>Email: anuragwebbuilders@gmail.com</span>
+            </a>
+        </div>
+
+        <!-- Email Submission Form (handled by JS via mailto) -->
+        <form id="contact-form" class="space-y-6 glass-panel p-8 rounded-xl shadow-2xl scroll-reveal" data-scroll-delay="0.4">
+            <h3 class="text-2xl font-bold neon-text uppercase tracking-wider mb-2">Send Direct Brief</h3>
+            <input type="text" id="contact-name" placeholder="Your Designation/Name" class="w-full p-4 bg-gray-950 border border-gray-700 rounded-lg focus:ring-2 focus:ring-neon-accent focus:border-neon-accent outline-none text-white transition duration-300" data-hover-cursor>
+            <input type="email" id="contact-email" placeholder="Secure Email Address" class="w-full p-4 bg-gray-950 border border-gray-700 rounded-lg focus:ring-2 focus:ring-neon-accent focus:border-neon-accent outline-none text-white transition duration-300" data-hover-cursor>
+            <textarea id="contact-specs" placeholder="Project Specifications (Brief)" rows="5" class="w-full p-4 bg-gray-950 border border-gray-700 rounded-lg focus:ring-2 focus:ring-neon-accent focus:border-neon-accent outline-none text-white transition duration-300" data-hover-cursor></textarea>
+            
+            <button type="button" id="submit-contact" class="w-full py-4 text-xl font-bold uppercase tracking-wider rounded-lg transition-all duration-300 transform hover:scale-[1.01] creative-neon-button" data-hover-cursor>
+                SEND PROJECT BRIEF VIA EMAIL
+            </button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-black border-t border-gray-800 text-center text-gray-500">
+        <p class="text-sm">&copy; 2025 Arilo Digitals | Custom Website Solutions. Engineered with Precision.</p>
+        <p class= @Unknown_Millionaire_2004 </p>
+    </footer>
+
+    <!-- JavaScript for Animations and Cursor -->
+    <script>
+        // --- Industry Data (For Dynamic Switching) ---
+        const industryData = {
+            // ALL PREVIEW URLs ARE NOW SET TO THEIR SPECIFIC LIVE DEMOS
+            'restaurant': {
+                title: "Fine Dining & Delivery Platform",
+                description: "High-impact design focused on visual menu presentation and seamless online ordering.",
+                previewUrl: "https://unknownmillionaire2004.github.io/Cafe-demo/", 
+                features: [
+                    "Online Reservation Integration.",
+                    "Visual Menu & Gallery Slideshows.",
+                    "Optimized Mobile Order Flow.",
+                    "High-Speed Page Loading."
+                ]
+            },
+            'realestate': {
+                title: "Luxury Property Listing Portal",
+                description: "A fast, data-rich platform engineered to showcase properties with immersive visuals.",
+                previewUrl: "https://unknownmillionaire2004.github.io/YANAMALA-DEVELOPERS/", 
+                features: [
+                    "Interactive 360° Virtual Tours (Mock).",
+                    "Advanced Map Search Filtering.",
+                    "Agent Profile & Contact System.",
+                    "Low-Latency Image Loading."
+                ]
+            },
+            'marketing': {
+                title: "High-Conversion Agency Website",
+                description: "A dynamic marketing site built to capture leads and clearly present service ROI data.",
+                previewUrl: "https://unknownmillionaire2004.github.io/Marketing-Agency-Template/", 
+                features: [
+                    "Scroll-Triggered Data Stats.",
+                    "Integrated Lead-Capture Forms.",
+                    "Case Study Carousel (Dynamic).",
+                    "A/B Test Ready Architecture."
+                ]
+            },
+            'portfolio': {
+                title: "Personal Brand Portfolio",
+                description: "A highly custom, animated platform designed for professional branding and job acquisition.",
+                previewUrl: "https://unknownmillionaire2004.github.io/Futuristic-AI-Portfolio-Template/", 
+                features: [
+                    "Custom Cursor & Mouse Effects.",
+                    "Animated Skills Timeline.",
+                    "Downloadable Resume Link.",
+                    "Clear, Direct Contact CTA."
+                ]
+            },
+            'entrepreneur': { 
+                title: "Scalable Startup MVP & Pitch Deck",
+                description: "Building the Minimum Viable Product (MVP) required for rapid testing and investor pitches.",
+                previewUrl: "https://unknownmillionaire2004.github.io/NutriCrave/", 
+                features: [
+                    "Rapid Prototype Development.",
+                    "Database Integration (NoSQL).",
+                    "User Authentication & Roles.",
+                    "Scalable Cloud Architecture."
+                ]
+            },
+            'custom': { 
+                title: "Unique / Highly Specialized Solution",
+                description: "Complex projects, unique integrations, and solutions that require specialized engineering.",
+                previewUrl: "https://unknownmillionaire2004.github.io/anurag-properties-/", 
+                features: [
+                    "API Integration (Third-Party/Legacy).",
+                    "Custom Logic & Algorithm Implementation.",
+                    "Data Migration & Cleaning.",
+                    "Confidential Project Assurance."
+                ]
+            }
+        };
+
+        // --- Content Switching Function (UPDATED for LIVE IFRAME PREVIEW and NEW BUTTON) ---
+        function displayIndustry(key) {
+            const data = industryData[key];
+            if (!data) return;
+
+            // 1. Update text content
+            document.getElementById('industry-title').textContent = data.title;
+            document.getElementById('industry-description').textContent = data.description;
+            
+            // 2. Prepare dynamic content structure
+            const previewUrl = data.previewUrl || "#"; 
+            
+            // --- START REVERT CHANGE: RE-WRAP IFRAME AND RESTORE OVERLAY ---
+            
+            const iframeContainerStyle = "w-full h-full relative"; 
+
+            // Iframe element: Set pointer-events to none so the parent <a> link is clickable
+            const iframeHtml = `
+                <iframe 
+                    src="${previewUrl}" 
+                    loading="lazy"
+                    sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+                    style="width: 100%; height: 100%; border: 0; filter: grayscale(10%); transform: scale(1.01); pointer-events: none;"
+                    title="Live Website Preview"
+                ></iframe>
+            `;
+
+            // The clickable <a> tag wraps the whole preview area (Must be relative for overlay)
+            const wrapperStart = `<a href="${previewUrl}" target="_blank" class="w-full h-64 md:h-96 absolute inset-0 cursor-pointer hover:scale-[1.01] transition-transform duration-300 relative group overflow-hidden block" data-hover-cursor style="transform-origin: center;">`;
+            
+            // The overlay text (z-index 20 ensures it's above the iframe)
+            const overlay = `
+                <div class="absolute inset-0 preview-overlay flex justify-center items-center opacity-0 group-hover:opacity-100 transition duration-300 z-20"> 
+                    <span class="text-xl neon-text font-bold tracking-widest border-2 border-neon-accent p-3 rounded-lg bg-black/50">VIEW LIVE SITE</span>
+                </div>
+            `;
+            const wrapperEnd = `</a>`;
+
+            // Combine the wrapper, overlay, and the iframe content
+            const previewContent = wrapperStart + overlay + `
+                <div class="${iframeContainerStyle}">
+                    ${iframeHtml}
+                </div>
+            ` + wrapperEnd;
+            
+            // --- END REVERT CHANGE ---
+
+            // 3. Inject new structure into the preview container
+            const previewContainer = document.getElementById('design-preview');
+            
+            // Reset container styling to correctly display the wrapper <a> tag inside
+            previewContainer.innerHTML = '';
+            previewContainer.style.backgroundColor = 'transparent'; 
+            previewContainer.style.border = 'none';
+            previewContainer.classList.remove('flex', 'justify-center', 'items-center', 'p-4', 'text-center');
+            previewContainer.style.borderColor = 'transparent';
+            
+            // Append the new content (the wrapper <a> tag)
+            previewContainer.appendChild(document.createRange().createContextualFragment(previewContent));
+            
+            // Restore necessary parent styling
+            previewContainer.classList.add('flex', 'justify-center', 'items-center', 'p-4', 'text-center');
+            previewContainer.style.backgroundColor = '#0d0d0d'; 
+            previewContainer.style.borderColor = '#00ffff'; 
+            
+            // 4. Update features list
+            const featuresList = document.getElementById('industry-features');
+            featuresList.innerHTML = '';
+            data.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.innerHTML = feature.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                featuresList.appendChild(li);
+            });
+
+            // 5. Update the new dedicated button link (This button remains functional)
+            const liveSiteBtn = document.getElementById('view-live-site-btn');
+            if(liveSiteBtn) {
+                liveSiteBtn.href = previewUrl;
+            }
+
+            // 6. Update button styles (unchanged logic)
+            document.querySelectorAll('.industry-tab').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+            document.querySelector(`[data-industry="${key}"]`).classList.add('tab-active');
+        }
+
+        // Helper function to create the animated spans for a text segment
+        function createAnimatedSpans(text, delayStart, wrapperElement) {
+            let delay = delayStart;
+            text.split('').forEach((char) => {
+                const charSpan = document.createElement('span');
+                charSpan.textContent = char === ' ' ? '\u00A0' : char; // Handle non-breaking space replacement
+                // The animation delay is set here, the animation properties are in CSS
+                charSpan.style.animationDelay = `${0.03 * delay}s`;
+                wrapperElement.appendChild(charSpan);
+                delay++;
+            });
+            return delay;
+        }
+
+        // --- 10. Functions to run AFTER preloader completion (Visual Effects) ---
+        function setupPostLoadEffects() {
+            setupScrollReveal(); // Setup scroll observer for content fading in
+            runHeroTextAnimation(); // Run the character decode animation
+            setupParallaxHero(); // Start the mouse parallax effect (desktop only)
+            setupTiltEffect(); // Start the 3D card tilt effect
+        }
+
+        // --- 1. Preloader Logic (Smooth Load) ---
+        function runPreloader() {
+            const preloader = document.getElementById('preloader');
+            if (!preloader) {
+                // Fail-safe: If preloader element is missing, run post-load effects immediately.
+                setupPostLoadEffects(); 
+                return;
+            }
+            // Wait for 1.5 seconds (to show the cool animation) then fade out
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                // Remove it from the DOM after transition is complete
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                    document.body.style.overflowY = 'auto'; // Re-enable scrolling
+                    
+                    // Start main animations after preloader is gone
+                    setupPostLoadEffects(); 
+                }, 1000); // 1 second matches the CSS transition duration
+            }, 1500);
+        }
+        
+        // --- 2. Hero Text Reveal Animation (REVISED for Data Decode Effect) ---
+        function runHeroTextAnimation() {
+            const titleElement = document.getElementById('hero-title');
+            if (!titleElement) return;
+
+            // Define the segments and internal non-breaking status
+            const segments = [
+                { text: "CRAFTING", classes: "neon-text" },
+                { text: "DIGITAL\u00A0FUTURES", classes: "whitespace-nowrap" } // \u00A0 is a non-breaking space
+            ];
+
+            titleElement.innerHTML = '';
+            let delayCounter = 0;
+            
+            segments.forEach((segment, segmentIndex) => {
+                const wrapper = document.createElement('span');
+                wrapper.className = segment.classes;
+
+                // Add a normal space span that allows line break between CRAFTING and DIGITAL FUTURES
+                if (segmentIndex > 0) {
+                    const spaceSpan = document.createElement('span');
+                    spaceSpan.textContent = ' '; // Normal space for break point
+                    titleElement.appendChild(spaceSpan);
+                }
+
+                // Process the segment text character by character
+                delayCounter = createAnimatedSpans(segment.text, delayCounter, wrapper);
+                
+                titleElement.appendChild(wrapper);
+            });
+        }
+        
+        // --- 3. Scroll Reveal Animation using Intersection Observer ---
+        function setupScrollReveal() {
+            const revealElements = document.querySelectorAll('.scroll-reveal');
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = parseFloat(entry.target.getAttribute('data-scroll-delay')) || 0;
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, delay * 1000); 
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px',
+                threshold: 0.1 
+            });
+
+            revealElements.forEach(el => observer.observe(el));
+        }
+
+        // --- 4. Custom Cursor Logic (Desktop Only) ---
+        function setupCustomCursor() {
+            const cursor = document.getElementById('custom-cursor');
+            if (!cursor) return;
+
+            // Follow the mouse
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = `${e.clientX}px`;
+                cursor.style.top = `${e.clientY}px`;
+            });
+
+            // Handle hover states for interactive elements (links, buttons, inputs)
+            const interactiveElements = document.querySelectorAll('a, button, input, textarea, [data-hover-cursor]');
+
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => cursor.classList.add('hovered-element'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('hovered-element'));
+            });
+        }
+
+        // --- 5. Parallax Mouse Effect for Hero (Desktop Only) ---
+        function setupParallaxHero() {
+            const target = document.getElementById('hero-title');
+            if (!target || window.innerWidth < 768) return; // Disable on mobile
+
+            const strength = parseFloat(target.getAttribute('data-parallax-strength')) || 0.05;
+
+            document.addEventListener('mousemove', (e) => {
+                // Calculate position relative to the center of the viewport
+                const x = (e.clientX - window.innerWidth / 2) * strength;
+                const y = (e.clientY - window.innerHeight / 2) * strength;
+
+                // Apply slight perspective and rotation for a 3D feel
+                target.style.transform = `
+                    translate3d(${-x}px, ${-y}px, 0)
+                    rotateX(${-y * 0.05}deg) 
+                    rotateY(${x * 0.05}deg)
+                `;
+                target.style.transition = 'transform 0.1s ease-out';
+            });
+        }
+
+        // --- 6. 3D Tilt Effect for Process Cards ---
+        function setupTiltEffect() {
+            const cards = document.querySelectorAll('.tilt-card');
+            
+            cards.forEach(card => {
+                const maxTilt = parseFloat(card.getAttribute('data-tilt-max')) || 10;
+                
+                // Function to handle tilt calculation
+                const handleTilt = (x, y, rect) => {
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    // Calculate rotation angles
+                    const rotateX = ((y - centerY) / centerY) * maxTilt * 0.5; // Reduced tilt impact
+                    const rotateY = ((x - centerX) / centerX) * -maxTilt * 0.5; // Negative for correct direction
+
+                    // Apply the 3D transform
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                };
+
+                // Mouse Events (Desktop)
+                card.addEventListener('mousemove', (e) => {
+                    if (window.innerWidth < 768) return;
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    handleTilt(x, y, rect);
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    if (window.innerWidth < 768) return;
+                    // Reset on mouse leave with transition
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+                });
+                
+                // Touch Events (Mobile - simple tilt on press)
+                card.addEventListener('touchstart', (e) => {
+                    e.preventDefault(); // Prevent accidental scrolling
+                    // Use a fixed tilt angle for touch press/hold
+                    const rotateX = 5;
+                    const rotateY = -5; 
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                }, { passive: false });
+
+                card.addEventListener('touchend', () => {
+                    // Reset on touch release
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+                });
+            });
+        }
+        
+        // --- 7. Mobile Menu Logic ---
+        function setupMobileMenu() {
+            const openBtn = document.getElementById('mobile-menu-button');
+            const closeBtn = document.getElementById('mobile-menu-close');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            const links = document.querySelectorAll('.mobile-menu-link');
+
+            function toggleMenu() {
+                // Toggle the state of the overlay
+                if (overlay.classList.contains('-translate-y-full')) {
+                    overlay.classList.remove('-translate-y-full');
+                    overlay.classList.add('translate-y-0');
+                    document.body.style.overflowY = 'hidden'; // Disable background scroll
+                } else {
+                    overlay.classList.remove('translate-y-0');
+                    overlay.classList.add('-translate-y-full');
+                    document.body.style.overflowY = 'auto'; // Enable background scroll
+                }
+            }
+
+            openBtn.addEventListener('click', toggleMenu);
+            closeBtn.addEventListener('click', toggleMenu);
+            
+            // Close menu when a navigation link is clicked
+            links.forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+        }
+
+        // --- 8. Canvas Background Animation (ENHANCED) ---
+        function setupCanvasBackground() {
+            const canvas = document.getElementById('background-canvas');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+
+            // Set canvas dimensions on load and resize
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Array of line objects for the data stream effect
+            const lines = [];
+            const maxLines = 80; // INCREASED: More density
+            const neonColor = 'rgba(0, 255, 255, 0.1)'; // Slightly brighter line color
+
+            // Create initial lines
+            for (let i = 0; i < maxLines; i++) {
+                lines.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    length: 10 + Math.random() * 200,
+                    speed: 0.1 + Math.random() * 0.6, // SLIGHTLY FASTER FLOW
+                    direction: Math.random() * 2 * Math.PI, // Random angle
+                    width: 1 + Math.random() * 2,
+                });
+            }
+
+            // Animation Loop
+            function animate() {
+                // Subtle fade effect to create trails (REDUCED ALPHA for sharper lines)
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)'; // Reduced from 0.1 to 0.05
+                ctx.fillRect(0, 0, width, height);
+                
+                ctx.strokeStyle = neonColor;
+
+                lines.forEach(line => {
+                    // Move the line segment
+                    line.x += Math.cos(line.direction) * line.speed;
+                    line.y += Math.sin(line.direction) * line.speed;
+
+                    // Calculate the end point of the line
+                    const endX = line.x + Math.cos(line.direction) * line.length;
+                    const endY = line.y + Math.sin(line.direction) * line.length;
+
+                    // Draw line
+                    ctx.beginPath();
+                    ctx.moveTo(line.x, line.y);
+                    ctx.lineTo(endX, endY);
+                    ctx.lineWidth = line.width;
+                    ctx.stroke();
+
+                    // Check boundaries and reset if out of view
+                    if (line.x < -line.length || line.x > width + line.length || 
+                        line.y < -line.length || line.y > height + line.length) {
+                        
+                        // Randomly reset the line from an opposite edge
+                        if (Math.random() < 0.5) {
+                            line.x = line.x < 0 ? width + line.length : -line.length;
+                            line.y = Math.random() * height;
+                        } else {
+                            line.x = Math.random() * width;
+                            line.y = line.y < 0 ? height + line.length : -line.length;
+                        }
+                    }
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // --- 9. Contact Form Email Submission Handler (NEW) ---
+        function setupContactForm() {
+            const submitBtn = document.getElementById('submit-contact');
+            if (!submitBtn) return;
+            
+            const recipientEmail = 'anuragwebbuilders@gmail.com';
+
+            submitBtn.addEventListener('click', () => {
+                const name = document.getElementById('contact-name').value;
+                const email = document.getElementById('contact-email').value;
+                const specs = document.getElementById('contact-specs').value;
+
+                if (!name || !email || !specs) {
+                    // Using custom modal/message box instead of alert
+                    const message = 'ERROR: All fields are mandatory for sending a project brief.';
+                    console.error(message);
+                    // This is where a UI message would be displayed instead of alert()
+                    // Since we can't show a UI message, we'll just log it.
+                    return;
+                }
+                
+                // Construct the email body
+                const subject = encodeURIComponent(`New Project Brief from ${name}`);
+                const body = encodeURIComponent(
+                    `--- PROJECT INQUIRY ---\n\n` +
+                    `Sender Name: ${name}\n` +
+                    `Sender Email: ${email}\n\n` +
+                    `Project Specifications:\n${specs}\n\n` +
+                    `--- End of Brief ---`
+                );
+
+                // Open the mailto link
+                window.location.href = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
+            });
+        }
+
+
+        // --- Initialize All Functions on Load ---
+        window.onload = function() {
+            // 1. Setup Canvas Background immediately
+            setupCanvasBackground(); 
+
+            // 2. Setup essential UI and event listeners (MUST be first for functionality)
+            document.querySelectorAll('.industry-tab').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    displayIndustry(e.target.getAttribute('data-industry'));
+                });
+            });
+            // UPDATED: Start on 'marketing' tab content by default
+            displayIndustry('marketing'); 
+            setupMobileMenu(); 
+            setupContactForm(); 
+
+            // 3. Run preloader, which handles starting the remaining visual effects (Parallax, Tilt, Scroll Reveal)
+            runPreloader(); 
+
+            // Only initialize the custom cursor on larger screens
+            if (window.innerWidth >= 768) {
+                setupCustomCursor();
+            }
+        };
+    </script>
+</body>
+</html>
+
+
+
+
