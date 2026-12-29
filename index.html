@@ -404,7 +404,7 @@
                 Entrepreneur / Startup
             </button>
             <button class="industry-tab px-4 py-3 mb-2 md:mb-0 text-white border border-gray-700 rounded-lg hover:bg-neon-accent hover:text-gray-900 transition duration-300" data-industry="custom" data-hover-cursor>
-                Custom / Unique
+                Wedding Invitations
             </button>
         </div>
 
@@ -424,13 +424,14 @@
 
                 <!-- Features & CTA (Right) -->
                 <div class="md:w-2/5 mt-8 md:mt-0"> <!-- ADDED mt-8 for mobile stacking clarity -->
+                    <span id="industry-badge" class="inline-block px-3 py-1 mb-4 text-xs font-bold uppercase tracking-widest rounded-full border border-neon-accent neon-text">Concept Demo</span>
                     <h3 id="industry-title" class="text-4xl font-extrabold text-white mb-4">Fine Dining & Delivery Platform</h3>
                     <p id="industry-description" class="text-gray-400 mb-6">
                         High-impact design focused on visual menu presentation and seamless online ordering.
                     </p>
                     <h4 class="text-lg font-bold neon-text mb-2">Key Features:</h4>
                     <ul id="industry-features" class="text-gray-400 space-y-2 list-disc list-inside mb-8 text-sm">
-                        <li>**Online Reservation** Integration.</li>
+                        <li>Online Reservation Integration.</li>
                         <li>Visual Menu & Gallery Slideshows.</li>
                         <li>Optimized Mobile Order Flow.</li>
                         <li>High-Speed Page Loading.</li>
@@ -660,6 +661,7 @@
         const industryData = {
             // ALL PREVIEW URLs ARE NOW SET TO THEIR SPECIFIC LIVE DEMOS
             'restaurant': {
+                badge: "Concept Demo",
                 title: "Fine Dining & Delivery Platform",
                 description: "High-impact design focused on visual menu presentation and seamless online ordering.",
                 previewUrl: "https://unknownmillionaire2004.github.io/Cafe-demo/", 
@@ -671,6 +673,10 @@
                 ]
             },
             'realestate': {
+                badge: "Live Client Work",
+                previewType: "card",
+                cardTitle: "YANAMALA DEVELOPERS",
+                cardText: "Live real-estate website for Yanamala Developers Pvt Ltd — projects, plots and enquiry flow built for Hyderabad buyers.",
                 title: "Luxury Property Listing Portal",
                 description: "A fast, data-rich platform engineered to showcase properties with immersive visuals.",
                 previewUrl: "https://unknownmillionaire2004.github.io/YANAMALA-DEVELOPERS/", 
@@ -682,6 +688,7 @@
                 ]
             },
             'marketing': {
+                badge: "Concept Demo",
                 title: "High-Conversion Agency Website",
                 description: "A dynamic marketing site built to capture leads and clearly present service ROI data.",
                 previewUrl: "https://unknownmillionaire2004.github.io/Marketing-Agency-Template/", 
@@ -693,6 +700,7 @@
                 ]
             },
             'portfolio': {
+                badge: "Concept Demo",
                 title: "Personal Brand Portfolio",
                 description: "A highly custom, animated platform designed for professional branding and job acquisition.",
                 previewUrl: "https://unknownmillionaire2004.github.io/Futuristic-AI-Portfolio-Template/", 
@@ -704,6 +712,7 @@
                 ]
             },
             'entrepreneur': { 
+                badge: "Concept Demo",
                 title: "Scalable Startup MVP & Pitch Deck",
                 description: "Building the Minimum Viable Product (MVP) required for rapid testing and investor pitches.",
                 previewUrl: "https://unknownmillionaire2004.github.io/NutriCrave/", 
@@ -715,14 +724,20 @@
                 ]
             },
             'custom': { 
-                title: "Unique / Highly Specialized Solution",
-                description: "Complex projects, unique integrations, and solutions that require specialized engineering.",
-                previewUrl: "https://unknownmillionaire2004.github.io/anurag-properties-/", 
+                badge: "Sample Invitation",
+                previewType: "card",
+                cardTitle: "Vivaan & Ira",
+                cardText: "A digital wedding invitation with a sealed-envelope opening, scratch-to-reveal save-the-date, live countdown, venue directions and WhatsApp RSVP — made in your names, date and city.",
+                ctaLabel: "Ask For Live Demo",
+                ctaUrl: "https://wa.me/919515740405?text=Hello%20Arilo%20Digitals%2C%20please%20share%20the%20live%20demo%20of%20your%20digital%20wedding%20invitation.",
+                title: "Digital Wedding Invitation",
+                description: "A premium invitation website your guests open like a sealed envelope — music, events, gallery and RSVP in one link.",
+                previewUrl: "https://wa.me/919515740405?text=Hello%20Arilo%20Digitals%2C%20please%20share%20the%20live%20demo%20of%20your%20digital%20wedding%20invitation.", 
                 features: [
-                    "API Integration (Third-Party/Legacy).",
-                    "Custom Logic & Algorithm Implementation.",
-                    "Data Migration & Cleaning.",
-                    "Confidential Project Assurance."
+                    "Sealed Envelope Opening With Music.",
+                    "Scratch-To-Reveal Save-The-Date.",
+                    "Countdown, Maps & Calendar Links.",
+                    "WhatsApp RSVP For Every Guest."
                 ]
             }
         };
@@ -735,6 +750,7 @@
             // 1. Update text content
             document.getElementById('industry-title').textContent = data.title;
             document.getElementById('industry-description').textContent = data.description;
+            document.getElementById('industry-badge').textContent = data.badge || 'Concept Demo';
             
             // 2. Prepare dynamic content structure
             const previewUrl = data.previewUrl || "#"; 
@@ -744,7 +760,13 @@
             const iframeContainerStyle = "w-full h-full relative"; 
 
             // Iframe element: Set pointer-events to none so the parent <a> link is clickable
-            const iframeHtml = `
+            const iframeHtml = data.previewType === 'card' ? `
+                <div style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem;background:radial-gradient(circle at 50% 35%, rgba(0,255,255,0.16), #050505 65%);">
+                    <span class="neon-text" style="font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;letter-spacing:0.08em;">${data.cardTitle || data.title}</span>
+                    <span style="color:#d1d5db;margin-top:1rem;max-width:34rem;line-height:1.6;">${data.cardText || data.description}</span>
+                    <span style="margin-top:1.25rem;padding:0.35rem 0.9rem;border:1px solid #00ffff;border-radius:999px;color:#00ffff;font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;">${data.badge || ''}</span>
+                </div>
+            ` : `
                 <iframe 
                     src="${previewUrl}" 
                     loading="lazy"
@@ -760,7 +782,7 @@
             // The overlay text (z-index 20 ensures it's above the iframe)
             const overlay = `
                 <div class="absolute inset-0 preview-overlay flex justify-center items-center opacity-0 group-hover:opacity-100 transition duration-300 z-20"> 
-                    <span class="text-xl neon-text font-bold tracking-widest border-2 border-neon-accent p-3 rounded-lg bg-black/50">VIEW LIVE SITE</span>
+                    <span class="text-xl neon-text font-bold tracking-widest border-2 border-neon-accent p-3 rounded-lg bg-black/50">${data.ctaLabel || 'VIEW LIVE SITE'}</span>
                 </div>
             `;
             const wrapperEnd = `</a>`;
@@ -804,7 +826,8 @@
             // 5. Update the new dedicated button link (This button remains functional)
             const liveSiteBtn = document.getElementById('view-live-site-btn');
             if(liveSiteBtn) {
-                liveSiteBtn.href = previewUrl;
+                liveSiteBtn.href = data.ctaUrl || previewUrl;
+                liveSiteBtn.textContent = (data.ctaLabel || 'VIEW LIVE SITE').toUpperCase();
             }
 
             // 6. Update button styles (unchanged logic)
