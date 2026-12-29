@@ -44,10 +44,10 @@
             justify-content: center;
             align-items: center;
             opacity: 1;
-            transition: opacity 1s ease-in-out;
+            transition: opacity 0.4s ease-in-out;
         }
         .preloader-text {
-            font-size: 2.5rem;
+            font-size: clamp(1.4rem, 6vw, 2.5rem);
             color: #00ffff;
             text-shadow: 0 0 10px #00ffff, 0 0 20px rgba(0, 255, 255, 0.5);
             animation: pulse 1.5s infinite alternate;
@@ -303,7 +303,7 @@
     <!-- Preloader Screen -->
     <div id="preloader">
         <div class="preloader-text font-extrabold uppercase tracking-widest">
-            _INITIALIZING_
+            ARILO DIGITALS
         </div>
     </div>
 
@@ -794,7 +794,7 @@
                 setupPostLoadEffects(); 
                 return;
             }
-            // Wait for 1.5 seconds (to show the cool animation) then fade out
+            // Brief brand flash, then fade out
             setTimeout(() => {
                 preloader.style.opacity = '0';
                 // Remove it from the DOM after transition is complete
@@ -804,8 +804,8 @@
                     
                     // Start main animations after preloader is gone
                     setupPostLoadEffects(); 
-                }, 1000); // 1 second matches the CSS transition duration
-            }, 1500);
+                }, 400); // matches the CSS transition duration
+            }, 450);
         }
         
         // --- 2. Hero Text Reveal Animation (REVISED for Data Decode Effect) ---
